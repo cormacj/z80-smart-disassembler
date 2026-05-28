@@ -1,0 +1,362 @@
+; MSX BIOS entry points and constants
+; Recorded here for use with the disassembler
+
+; Format:
+; LABEL	equ address
+; or
+; LABEL	equ address ;Added comment
+
+; Added comments are optional. If they exist, they will be printed after the CALL.
+
+; MSX BIOS
+CHKRAM		equ 0x0000 ; Power-up, check RAM
+CGTABL		equ 0x0004 ; Two bytes, address of ROM character set
+VDP_DR		equ 0x0006 ; One byte, VDP Data Port number (read)
+VDP_DW		equ 0x0007 ; One byte, VDP Data Port number (write)
+SYNCHR		equ 0x0008 ; Check BASIC program character
+RDSLT		equ 0x000c ; Read RAM in any slot
+CHRGTR		equ 0x0010 ; Get next BASIC program character
+WRSLT		equ 0x0014 ; Write to RAM in any slot
+OUTDO		equ 0x0018 ; Output to current device
+CALSLT		equ 0x001c ; Call routine in any slot
+DCOMPR		equ 0x0020 ; Compare register pairs HL and DE
+ENASLT		equ 0x0024 ; Enable any slot permanently
+GETYPR		equ 0x0028 ; Get BASIC operand type
+MSXID1		equ 0x002b ; Frecuency (1b), date format (3b) and charset (4b)\nDefault interrupt frequency: 0 = 60Hz, 1 = 50Hz\nDate format: 0 = Y-M-D, 1 = M-D-Y, 2 = D-M-Y\nCharacter set: 0 = Japanese, 1 = International, 2=Korean
+MSXID2		equ 0x002c ; Basic version (4b) and Keybaord type (4b)\nBasic version: 0 = Japanese, 1 = International\nKeyboard type: 0 = Japanese, 1 = International, 2 = French (AZERTY), 3 = UK, 4 = German (DIN)
+MSXID3		equ 0x002d ; MSX version number\n0 = MSX 1\n1 = MSX 2\n2 = MSX 2+\n3 = MSX turbo R
+MSXID4		equ 0x002e ; Bit 0: if 1 then MSX-MIDI is present internally (MSX turbo R only)
+MSXID5		equ 0x002f ; Reserved
+CALLF		equ 0x0030 ; Call routine in any slot
+KEYINT		equ 0x0038 ; Interrupt handler, keyboard scan
+INITIO		equ 0x003b ; Initialize I/O devices
+INIFNK		equ 0x003e ; Initialize function key strings
+DISSCR		equ 0x0041 ; Disable screen
+ENASCR		equ 0x0044 ; Enable screen
+WRTVDP		equ 0x0047 ; Write to any VDP register
+RDVRM		equ 0x004a ; Read byte from VRAM
+WRTVRM		equ 0x004d ; Write byte to VRAM
+SETRD		equ 0x0050 ; Set up VDP for read
+SETWRT		equ 0x0053 ; Set up VDP for write
+FILVRM		equ 0x0056 ; Fill block of VRAM with data byte
+LDIRMV		equ 0x0059 ; Copy block to memory from VRAM
+LDIRVM		equ 0x005c ; Copy block to VRAM, from memory
+CHGMOD		equ 0x005f ; Change VDP mode
+CHGCLR		equ 0x0062 ; Change VDP colours
+NMI		equ 0x0066 ; Non Maskable Interrupt handler
+CLRSPR		equ 0x0069 ; Clear all sprites
+INITXT		equ 0x006c ; Initialize VDP to 40x24 Text Mode
+INIT32		equ 0x006f ; Initialize VDP to 32x24 Text Mode
+INIGRP		equ 0x0072 ; Initialize VDP to Graphics Mode
+INIMLT		equ 0x0075 ; Initialize VDP to Multicolour Mode
+SETTXT		equ 0x0078 ; Set VDP to 40x24 Text Mode
+SETT32		equ 0x007b ; Set VDP to 32x24 Text Mode
+SETGRP		equ 0x007e ; Set VDP to Graphics Mode
+SETMLT		equ 0x0081 ; Set VDP to Multicolour Mode
+CALPAT		equ 0x0084 ; Calculate address of sprite pattern
+CALATR		equ 0x0087 ; Calculate address of sprite attribute
+GSPSIZ		equ 0x008a ; Get sprite size
+GRPPRT		equ 0x008d ; Print character on graphic screen
+GICINI		equ 0x0090 ; Initialize PSG (GI Chip)
+WRTPSG		equ 0x0093 ; Write to any PSG register
+RDPSG		equ 0x0096 ; Read from any PSG register
+STRTMS		equ 0x0099 ; Start music dequeueing
+CHSNS		equ 0x009c ; Sense keyboard buffer for character
+CHGET		equ 0x009f ; Get character from keyboard buffer (wait)
+CHPUT		equ 0x00a2 ; Screen character output
+LPTOUT		equ 0x00a5 ; Line printer character output
+LPTSTT		equ 0x00a8 ; Line printer status test
+CNVCHR		equ 0x00ab ; Convert character with graphic header
+PINLIN		equ 0x00ae ; Get line from console (editor)
+INLIN		equ 0x00b1 ; Get line from console (editor)
+QINLIN		equ 0x00b4 ; Display "?", get line from console (editor)
+BREAKX		equ 0x00b7 ; Check CTRL-STOP key directly
+ISCNTC		equ 0x00ba ; Check CRTL-STOP key
+CKCNTC		equ 0x00bd ; Check CTRL-STOP key
+BEEP		equ 0x00c0 ; Go beep
+CLS		equ 0x00c3 ; Clear screen
+POSIT		equ 0x00c6 ; Set cursor position
+FNKSB		equ 0x00c9 ; Check if function key display on
+ERAFNK		equ 0x00cc ; Erase function key display
+DSPFNK		equ 0x00cf ; Display function keys
+TOTEXT		equ 0x00d2 ; Return VDP to text mode
+GTSTCK		equ 0x00d5 ; Get joystick status
+GTTRIG		equ 0x00d8 ; Get trigger status
+GTPAD		equ 0x00db ; Get touch pad status
+GTPDL		equ 0x00de ; Get paddle status
+TAPION		equ 0x00e1 ; Tape input ON
+TAPIN		equ 0x00e4 ; Tape input
+TAPIOF		equ 0x00e7 ; Tape input OFF
+TAPOON		equ 0x00ea ; Tape output ON
+TAPOUT		equ 0x00ed ; Tape output
+TAPOOF		equ 0x00f0 ; Tape output OFF
+STMOTR		equ 0x00f3 ; Turn motor ON/OFF
+LFTQ		equ 0x00f6 ; Space left in music queue
+PUTQ		equ 0x00f9 ; Put byte in music queue
+RIGHTC		equ 0x00fc ; Move current pixel physical address right
+LEFTC		equ 0x00ff ; Move current pixel physical address left
+UPC		equ 0x0102 ; Move current pixel physical address up
+TUPC		equ 0x0105 ; Test then UPC if legal
+DOWNC		equ 0x0108 ; Move current pixel physical address down
+TDOWNC		equ 0x010b ; Test then DOWNC if legal
+SCALXY		equ 0x010e ; Scale graphics coordinates
+MAPXYC		equ 0x0111 ; Map graphic coordinates to physical address
+FETCHC		equ 0x0114 ; Fetch current pixel physical address
+STOREC		equ 0x0117 ; Store current pixel physical address
+SETATR		equ 0x011a ; Set attribute byte
+READC		equ 0x011d ; Read attribute of current pixel
+SETC		equ 0x0120 ; Set attribute of current pixel
+NSETCX		equ 0x0123 ; Set attribute of number of pixels
+GTASPC		equ 0x0126 ; Get aspect ratio
+PNTINI		equ 0x0129 ; Paint initialize
+SCANR		equ 0x012c ; Scan pixels to right
+SCANL		equ 0x012f ; Scan pixels to left
+CHGCAP		equ 0x0132 ; Change Caps Lock LED
+CHGSND		equ 0x0135 ; Change Key Click sound output
+RSLREG		equ 0x0138 ; Read Primary Slot Register
+WSLREG		equ 0x013b ; Write to Primary Slot Register
+RDVDP		equ 0x013e ; Read VDP Status Register
+SNSMAT		equ 0x0141 ; Read row of keyboard matrix
+PHYDIO		equ 0x0144 ; Disk, no action
+FORMAT		equ 0x0147 ; Disk, no action
+ISFLIO		equ 0x014a ; Check for file I/O
+OUTDLP		equ 0x014d ; Formatted output to line printer
+GETVCP		equ 0x0150 ; Get music voice pointer
+GETVC2		equ 0x0153 ; Get music voice pointer
+KILBUF		equ 0x0156 ; Clear keyboard buffer
+CALBAS		equ 0x0159 ; Call to BASIC from any slot
+
+; MSX 2 BIOS
+SUBROM		equ 0x015c ; Calls a routine in SUB-ROM
+EXTROM		equ 0x015f ; Calls a routine in SUB-ROM. Most common way
+CHKSLZ		equ 0x0162 ; Search slots for SUB-ROM
+CHKNEW		equ 0x0165
+EOL		equ 0x0168
+BIGFIL		equ 0x016b
+NSETRD		equ 0x016e
+NSTWRT		equ 0x0171
+NRDVRM		equ 0x0174
+NWRVRM		equ 0x0177
+
+; MSX 2+ BIOS
+RDBTST		equ 0x017a
+WRBTST		equ 0x017d
+
+; MSX turbo R BIOS
+CHGCPU		equ 0x0180 ; Changes CPU mode
+GETCPU		equ 0x0183 ; Returns current CPU mode
+PCMPLY		equ 0x0186 ; Plays specified memory area through the PCM chip
+PCMREC		equ 0x0189 ; Records audio using the PCM chip into the specified memory area
+
+; MSX system variables
+RDPRIM		equ 0xf380 ; RDSLT subroutine that reads from a primary slot (5b)
+WRPRIM		equ 0xf385 ; WRSLT subroutine that writes to a primary slot (7b)
+CLPRIM		equ 0xf38c ; CALSLT subroutine that calls a routine in a primary Slot (14b)
+USRTAB		equ 0xf39a ; Table of addresses of routines specified with the instruction DEFUSRX= (20b)
+LINL40		equ 0xf3ae ; Width for SCREEN 0 (default 37)
+LINL32		equ 0xf3af ; Width for SCREEN 1 (default 29)
+LINLEN		equ 0xf3b0 ; Width for the current text mode
+CRTCNT		equ 0xF3B1 ; Number of rows on the screen (default 24)
+CLMLST		equ 0xF3B2 ; Minimum number of columns for a data item to be PRINTed (default 14)
+TXTNAM		equ 0xF3B3 ; Name Table Base        SCREEN 0 (default $0000)
+TXTCOL		equ 0xF3B5 ; Colour Table Base      SCREEN 0 (default $0000)
+TXTCGP		equ 0xF3B7 ; Character Pattern Base SCREEN 0 (default $0800)
+TXTATR		equ 0xF3B9 ; Sprite Attribute Base  SCREEN 0 (default $0000)
+TXTPAT		equ 0xF3BB ; Sprite Pattern Base    SCREEN 0 (default $0000)
+T32NAM		equ 0xF3BD ; Name Table Base        SCREEN 1 (default $1800)
+T32COL		equ 0xF3BF ; Colour Table Base      SCREEN 1 (default $2000)
+T32CGP		equ 0xF3C1 ; Character Pattern Base SCREEN 1 (default $0000)
+T32ATR		equ 0xF3C3 ; Sprite Attribute Base  SCREEN 1 (default $1B00)
+T32PAT		equ 0xF3C5 ; Sprite Pattern Base    SCREEN 1 (default $3800)
+GRPNAM		equ 0xF3C7 ; Name Table Base        SCREEN 2 (default $1800)
+GRPCOL		equ 0xF3C9 ; Colour Table Base      SCREEN 2 (default $2000)
+GRPCGP		equ 0xF3CB ; Character Pattern Base SCREEN 2 (default $0000)
+GRPATR		equ 0xF3CD ; Sprite Attribute Base  SCREEN 2 (default $1B00)
+GRPPAT		equ 0xF3CF ; Sprite Pattern Base    SCREEN 2 (default $3800)
+MLTNAM		equ 0xF3D1 ; Name Table Base        SCREEN 3 (default $0800)
+MLTCOL		equ 0xF3D3 ; Colour Table Base      SCREEN 3 (default $0000)
+MLTCGP		equ 0xF3D5 ; Character Pattern Base SCREEN 3 (default $0000)
+MLTATR		equ 0xF3D7 ; Sprite Attribute Base  SCREEN 3 (default $1B00)
+MLTPAT		equ 0xF3D9 ; Sprite Pattern Base    SCREEN 3 (default $3800)
+CLIKSW		equ 0xf3db ; Keyboard click sound
+RG0SAV		equ 0xf3df ; Content of VDP(0) register (R#0)
+RG1SAV		equ 0xf3e0 ; Content of VDP(1) register (R#1)
+RG2SAV		equ 0xf3e1 ; Content of VDP(2) register (R#2)
+RG3SAV		equ 0xf3e2 ; Content of VDP(3) register (R#3)
+RG4SAV		equ 0xf3e3 ; Content of VDP(4) register (R#4)
+RG5SAV		equ 0xf3e4 ; Content of VDP(5) register (R#5)
+RG6SAV		equ 0xf3e5 ; Content of VDP(6) register (R#6)
+RG7SAV		equ 0xf3e6 ; Content of VDP(7) register (R#7)
+STATFL		equ 0xf3e7 ; Content of VDP status register (S#0)
+TRGFLG		equ 0xf3e8 ; State of the four joystick trigger inputs and the space key
+FORCLR		equ 0xf3e9 ; Foreground colour
+BAKCLR		equ 0xf3ea ; Background colour
+BDRCLR		equ 0xf3eb ; Border colour
+SCNCNT		equ 0xf3f6 ; Key scan timing
+OLDKEY		equ 0xfbda ; Previous state of the keyboard matrix (11b)
+NEWKEY		equ 0xfbe5 ; Current state of the keyboard matrix (11b)
+LINWRK		equ 0xfc18 ; Work area for screen management (40b)
+PATWRK		equ 0xfc40 ; Returned character pattern by the routine GETPAT (8b)
+BOTTOM		equ 0xfc48 ; Address of the beginning of the available RAM area
+HIMEM		equ 0xfc4a ; High free RAM address available (init stack with)
+TRPTBL		equ 0xfc4c ; Tables for each of the following instructions: (78b)\nTRPTBL	(3 * 10 bytes)	=> ON KEY GOSUB\nTRPTBL+30	(3 * 1 byte)	=> ON STOP GOSUB\nTRPTBL+33	(3 * 1 byte)	=> ON SPRITE GOSUB\nTRPTBL+48	(3 * 5 bytes)	=> ON STRIG GOSUB\nTRPTBL+51	(3 * 1 byte)	=> ON INTERVAL GOSUB\nTRPTBL+54			=> Reserved\nThe first byte serves as an flag:\n0 = OFF, 1 = ON, 2 = STOP, 3 = Call in progress, 7 = Call waiting.\nThe other 2 bytes contain the address of the line number\nof the routine to be called by the GOSUB in the Basic program
+RTYCNT		equ 0xfc9a ; Interrupt control
+INTFLG		equ 0xfc9b ; STOP flag (0 = none, 3 = CTRL+STOP, 4 = STOP)
+PADY		equ 0xfc9c ; Y-coordinate of a connected touch pad. (Until MSX2+)
+PADX		equ 0xfc9d ; X-coordinate of a connected touch pad. (Until MSX2+)
+JIFFY		equ 0xfc9e ; Software clock; each VDP interrupt gets increased by 1 (2b)
+INTVAL		equ 0xfca0 ; Contains length of the interval when the ON INTERVAL routine was established (2b)
+INTCNT		equ 0xfca2 ; ON INTERVAL counter (counts backwards) (2b)
+LOWLIM		equ 0xfca4 ; Used by the Cassette system (minimal length of startbit)
+WINWID		equ 0xfca5 ; Used by the Cassette system (store the difference between a low-and high-cycle)
+GRPHED		equ 0xfca6 ; Heading for the output of graphic characters
+ESCCNT		equ 0xfca7 ; Escape sequence counter
+CSRSW		equ 0xfca9 ; Flag to indicate whether the cursor will be shown (0 = no; another value, yes)
+CAPST		equ 0xfcab ; Capital status. (0 = Off; another value = On)
+KANAST		equ 0xfcac ; Status of the KANA key (0 = Off; another value = On)
+KANAMD		equ 0xfcad ; Flag to know if the keyboard type is "KANA" (0) or "JIS" (another value)
+SCRMOD		equ 0xfcaf ; Screen mode
+OLDSCR		equ 0xfcb0 ; Old screen mode
+EXPTBL		equ 0xfcc1 ; Set to 0x80 during power-up if Primary Slot is expanded (4b)
+MNROM		equ 0xfcc1 ; The first EXPTBL variable is also the Main ROM (BIOS) slot ID
+SLTTBL		equ 0xfcc5 ; Mirror of the four possible Secondary Slot Registers (4b)
+SLTADR		equ 0xfcc9 ; Indicates the existence of routines on any page in any slot (64b)
+SLTWRK		equ 0xfd09 ; Work area for slots and pages, reserving two bytes for each page (128b)
+PROCNM		equ 0xfd89 ; Work area of the instructions CALL and OPEN. Contents the instruction name or device name (16b)
+
+; MSX system hooks
+HKEYI		equ 0xfd9a ; Called at the beginning of the KEYINT interrupt routine
+HTIMI		equ 0xfd9f ; Called by the KEYINT interrupt routine when Vblank interrupt occurs
+HCHPU		equ 0xfda4 ; Called at the beginning of the routine CHPUT (Main-ROM at 00A2h) to display a character on the screen.
+HDSPC		equ 0xfda9 ; Called at the beginning of internal routine DSPCSR that displays the cursor.
+HERAC		equ 0xfdae ; Called at the beginning of internal routine ERACSR that erases the cursor.
+HDSPF		equ 0xfdb3 ; Called at the beginning of the routines DSPFNK (Main-ROM at 00CFh) that displays the contents of the function keys.
+HERAF		equ 0xfdb8 ; Called at the beginning of the routine ERAFNK (Main-ROM at 00CCh) to erase the text of fonction keys.
+HTOTE		equ 0xfdbd ; Called at the beginning of the routine TOTEXT (Main-ROM at 00D2h) to back into text mode.
+HCHGE		equ 0xfdc2 ; Called at the beginning of the routine CHGET (Main-ROM at 009Fh) to read a character on the keyboard.
+HINIP		equ 0xfdc7 ; Called at the beginning of internal routine INIPAT that initializes characters font in VRAM.
+HKEYC		equ 0xfdcc ; Called at the beginning of internal routine KEYCOD of keyboard reading.
+HKYEA		equ 0xfdd1 ; Called at the beginning of internal routine KYEASY that decodes the keyboard.
+HNMI		equ 0xfdd6 ; Called at the beginning of non-maskable interrupts routine (Main-ROM at 0066h).
+HPINL		equ 0xfddb ; Called at the beginning of Bios routine PINLIN (Main-ROM at 00AEh) that manages the input of a program line to the keyboard.
+HQINL		equ 0xfde0 ; Called at the beginning of Bios routine QINLIN (Main-ROM at 00B4h) that manages the line input with LINEINPUT instruction of Basic.
+HINLI		equ 0xfde5 ; Called at the beginning of Bios routine INLIN (Main-ROM at 000B1h) that store the entered characters until STOP or RET key is pressed.
+HONGO		equ 0xfdea ; Called at the beginning of the system routine that manages the Basic instructions like ON GOTO, ON GOSUB.
+HDSKO		equ 0xfdef ; Called at the beginning of Basic instruction DSKO$.
+HSETS		equ 0xfdf4 ; Called at the beginning of Basic instruction SET.
+HNAME		equ 0xfdf9 ; Called at the beginning of Basic instruction NAME.
+HKILL		equ 0xfdfe ; Called at the beginning of Basic instruction KILL.
+HIPL		equ 0xfe03 ; Called at the beginning of Basic instruction IPL.
+HCOPY		equ 0xfe08 ; Called at the beginning of Basic instruction COPY.
+HCMD		equ 0xfe0d ; Called at the beginning of Basic instruction CMD.
+HDSKF		equ 0xfe12 ; Called at the beginning of Basic instruction DSKF$.
+HDSKI		equ 0xfe17 ; Called at the beginning of Basic instruction DSKI$.
+HATTR		equ 0xfe1c ; Called at the beginning of Basic instruction ATTR$.
+HLSET		equ 0xfe21 ; Called at the beginning of Basic instruction LSET$.
+HRSET		equ 0xfe26 ; Called at the beginning of Basic instruction RSET$.
+HFIEL		equ 0xfe2b ; Called at the beginning of Basic instruction FIELD.
+HMKI		equ 0xfe30 ; Called at the beginning of Basic instruction MKI$.
+HMKS		equ 0xfe35 ; Called at the beginning of Basic instruction MKS$.
+HMKD		equ 0xfe3a ; Called at the beginning of Basic instruction MKD$.
+HCVI		equ 0xfe3f ; Called at the beginning of Basic instruction CVI$.
+HCVS		equ 0xfe44 ; Called at the beginning of Basic instruction CVS$.
+HCVD		equ 0xfe49 ; Called at the beginning of Basic instruction CVD.
+HGETP		equ 0xfe4e ; Called at the beginning of the routine GETPTR ("GET file PoinTeR"), positioning on a file.
+HSETF		equ 0xfe53 ; Called at the beginning of the routine SETFIL ("SET FILe"), position a pointer on a previously opened file.
+HNOFO		equ 0xfe58 ; Called at the beginning of the routine NOFOR ("NO FOR clause"), used by Basic instruction OPEN of Basic.
+HNULO		equ 0xfe5d ; Called at the beginning of the routine NULOPN ("NULl file OPen"), used by Basic instructions LOAD, KILL, MERGE, etc.
+HNTFL		equ 0xfe62 ; Called at the beginning of the routine NTFL0 ("NoT FiLe number 0"), used by Basic instructions LOAD, KILL, MERGE, etc.
+HMERG		equ 0xfe67 ; Called at the beginning of the MERGE ("MERGE program files") routine, used by Basic instructions MERGE and LOAD.
+HSAVE		equ 0xfe6c ; Called at the beginning of the routine SAVE, used by Basic instruction SAVE.
+HBINS		equ 0xfe71 ; Called at the beginning of the routine BINSAR ("BINary SAVe") used by the instruction SAVE of Basic.
+HBINL		equ 0xfe76 ; Called at the beginning of internal routine BINLOD ("BINary LOaD") used by the instruction LOAD of Basic.
+HFILE		equ 0xfe7b ; Called at the beginning of Basic instruction FILES.
+HDGET		equ 0xfe80 ; Called at the beginning of internal routine DGET, used by the basic instruction GET/PUT.
+HFILO		equ 0xfe85 ; Called at the beginning of internal routine FILOU1 of file output.
+HINDS		equ 0xfe8a ; Called at the beginning of the internal routine INDSKC of disk attribute input.
+HRSLF		equ 0xfe8f ; Called at the beginning of the internal routine of re-selection of previous drive.
+HSAVD		equ 0xfe94 ; Called at the beginning of the internal routine of store the current drive, used by the LOF, LOC, EOF, FPOS instructions, etc.
+HLOC		equ 0xfe99 ; Called at the beginning of the internal routine LOC, used by the LOC instruction of the Basic.
+HLOF		equ 0xfe9e ; Called at the beginning of the internal routine LOF, used by the LOF instruction of the Basic.
+HEOF		equ 0xfea3 ; Called at the beginning of the internal routine EOF, used by the EOF instruction of the Basic.
+HFPOS		equ 0xfea8 ; Called at the beginning of the internal routine FPOS, used by the FPOS instruction of the Basic.
+HBAKU		equ 0xfead ; Called at the beginning of the internal routine BAKUPT.
+HPARD		equ 0xfeb2 ; Called at the beginning of the internal routine PARDEV that parses the device name.
+HNODE		equ 0xfeb7 ; Called at the beginning of the internal routine NODEVN that is called when no name has been found in the device name table.
+HPOSD		equ 0xfebc ; Called at the beginning of the internal routine POSDSK.
+HDEVN		equ 0xfec1 ; Called at the beginning of the internal routine DEVNAM to process the device name.
+HGEND		equ 0xfec6 ; Called at the beginning of the internal routine GENDSP to assign the device name.
+HRUNC		equ 0xfecb ; Called at the beginning of the routine RUNC, used by the Basic instructions NEW and RUN
+HCLEA		equ 0xfed0 ; Called at the beginning of the CLEARC routine that initializes the variables table, used by the CLEAR instruction of the Basic.
+HLOPD		equ 0xfed5 ; Called at the beginning of the internal routine LOPDFT, initialize the variable table, used by the CLEAR instruction of the Basic.
+HSTKE		equ 0xfeda ; This hook allows to automatically re-execute the ROM after the disks are installed
+HISFL		equ 0xfedf ; Called at the beginning of the internal routine ISFLIO that tests whether the file to write or read.
+HOUTD		equ 0xfee4 ; Called at the beginning of the Bios routine OUTDO, output a screen character or printer.
+HCRDO		equ 0xfee9 ; Called at the beginning of the CRDO routine that sends a CR (0Dh) and a LF (code 0Ah).
+HDSKC		equ 0xfeee ; Called at the beginning of the internal routine DSKCHI, for the entry of the attribute of a disk.
+HDOGR		equ 0xfef3 ; Called at the beginning of the internal routine DOGRPH, used by the instructions of the Basic of graphical tracing. (LINE, CIRCLE, ...)
+HPRGE		equ 0xfef8 ; Called at the end of Basic program execution.
+HERRP		equ 0xfefd ; Called at the beginning of the routine ERRPRT that displays the error message under Basic.
+HERRF		equ 0xff02 ; Called at the end of the routine that displays the error message under Basic.
+HREAD		equ 0xff07 ; Called at the beginning of the routine READY that displays the message "Ok" (or the one defined by the user on MSX2 or newer)
+HMAIN		equ 0xff0c ; Called at the beginning of the MAIN routine, used at each access to the Basic interpreter.
+HDIRD		equ 0xff11 ; Called at the beginning of the DIRDO routine which is called when executing instructions in direct mode.
+HFINI		equ 0xff16 ; Called at the beginning of the routine FININT that initializes the interpretation of a basic instruction.
+HFINE		equ 0xff1b ; Called at the end of the routine that initializes the interpretation of a basic instruction.
+HCRUN		equ 0xff20 ; Called at the beginning of the routine CRUNCH that transforms a Basic line into keywords.
+HCRUS		equ 0xff25 ; Called at the beginning of the CRUSH routine that searches for a keyword in the alphabetical list in Rom.
+HISRE		equ 0xff2a ; Called at the beginning of the ISRESV routine when a keyword is found by the CRUSH routine.
+HNTFN		equ 0xff2f ; Called at the beginning of the NTFN2 routine when a keyword is followed by a line number.
+HNOTR		equ 0xff34 ; Called at the beginning of the NOTRSV routine when the sequence of characters examined by the CRUNCH routine is not a keyword.
+HSNGF		equ 0xff39 ; Called at the beginning of basic instruction FOR.
+HNEWS		equ 0xff3e ; Called at the end of process of a Basic instruction.
+HGONE		equ 0xff43 ; Called at the beginning of the GONE2 routine, used by the jump instructions (GOTO, THEN, ...)
+HCNRG		equ 0xff48 ; Called at the beginning of the CHRGET routine, enter a character on the keyboard.
+HRETU		equ 0xff4d ; Called at the beginning of basic instruction RETURN.
+HPRTF		equ 0xff52 ; Called at the beginning of basic instruction PRINT.
+HCOMP		equ 0xff57 ; Called at the beginning of internal routine COMPRT of basic instruction PRINT.
+HFINP		equ 0xff5c ; Called at the end of the text display under Basic.
+HTRMN		equ 0xff61 ; Call: When an input error with basic instruction READ/INPUT.
+HFRME		equ 0xff66 ; Called at the beginning of expression evaluator routine of Basic interpreter.
+HNTPL		equ 0xff6b ; Called at the beginning of expression evaluator routine of Basic interpreter.
+HEVAL		equ 0xff70 ; Called at the beginning of expression evaluator routine of Basic interpreter.
+HOKNO		equ 0xff75 ; Called at the beginning of transcendental function routine of Basic interpreter.
+HMDIN		equ 0xff75 ; Called at the beginning of interruptions routine of Midi interface input.
+HFING		equ 0xff7a ; Called at the beginning of factor evaluator routine of Basic interpreter.
+HISMI		equ 0xff7f ; Called at the beginning of basic instruction MID$.
+HWIDT		equ 0xff84 ; Called at the beginning of basic instruction WIDTH.
+HLIST		equ 0xff89 ; Called at the beginning of basic instruction LIST/LLIST.
+HBUFL		equ 0xff8e ; Called when instructions LIST detokenise a basic instruction.
+HFRQINT		equ 0xff93 ; Called at the beginning of frequency interrupt routine
+HMDTM		equ 0xff93 ; Called at the beginning of the routine of Midi interface timer.
+HSCNE		equ 0xff98 ; Called at the beginning of the routine SCNEX2 from Basic interpretor, conversion of a line number to a memory address and vice versa.
+HFRET		equ 0xff9d ; Called at the beginning of the routine FRETMP from Basic interpretor, search for a free location to store the descriptor an alphanumeric variable.
+HPTRG		equ 0xffa2 ; Called at the beginning of the routine PTRGET from Basic interpretor, to get the pointer to found a variable.
+HPHYD		equ 0xffa7 ; Called at the beginning of the routine PHYDIO (Main-ROM at 0144h).
+HFORM		equ 0xffac ; Called at the beginning of the routine FORMAT (Main-ROM at 0147h).
+HERRO		equ 0xffb1 ; Called at the beginning of the error handler routine of Basic.
+HLPTO		equ 0xffb6 ; Called at the beginning of the routine LPTOUT (Main-ROM at 00A5h).
+HLPTS		equ 0xffbb ; Called at the beginning of the routine LPTSTT (Main-ROM at 00A5h).
+HSCRE		equ 0xffc0 ; Called at the beginning of the instruction SCREEN of Basic.
+HPLAY		equ 0xffc5 ; Called at the beginning of the instruction PLAY of Basic.
+EXTBIO		equ 0xffca ; (This is not a hook)
+HBGFD		equ 0xffcf ; Called before physical operation with disk. (MSX-DOS1 only)
+HENFD		equ 0xffd4 ; Called after physical operation with disk. (MSX-DOS1 only)
+
+; MSX2 system variables
+RG08SAV		equ 0xffe7 ; Content of VDP(9) register (R#8)
+RG09SAV		equ 0xffe8 ; Content of VDP(10) register (R#9)
+RG10SAV		equ 0xffe9 ; Content of VDP(11) register (R#10)
+RG11SAV		equ 0xffea ; Content of VDP(12) register (R#11)
+RG12SAV		equ 0xffeb ; Content of VDP(13) register (R#12)
+RG13SAV		equ 0xffec ; Content of VDP(14) register (R#13)
+RG14SAV		equ 0xffed ; Content of VDP(15) register (R#14)
+RG15SAV		equ 0xffee ; Content of VDP(16) register (R#15)
+RG16SAV		equ 0xffef ; Content of VDP(17) register (R#16)
+RG17SAV		equ 0xfff0 ; Content of VDP(18) register (R#17)
+RG18SAV		equ 0xfff1 ; Content of VDP(19) register (R#18)
+RG19SAV		equ 0xfff2 ; Content of VDP(20) register (R#19)
+RG20SAV		equ 0xfff3 ; Content of VDP(21) register (R#20)
+RG21SAV		equ 0xfff4 ; Content of VDP(22) register (R#21)
+RG22SAV		equ 0xfff5 ; Content of VDP(23) register (R#22)
+RG23SAV		equ 0xfff6 ; Content of VDP(24) register (R#23)
