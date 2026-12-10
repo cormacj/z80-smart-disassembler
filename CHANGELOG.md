@@ -22,3 +22,6 @@
 2025-09-23:
 * Bump to v0.91 - Bugfix for randomly switch to data.
 * Code cleanup
+
+2026-12-10:
+* Retire `generate_string_locations.sh` and replace with `string_finder.py` for portability and better string finding

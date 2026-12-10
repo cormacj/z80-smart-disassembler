@@ -268,32 +268,93 @@ A template file is a standard text file. The format for the file is as follows:
 
 # Helper Scripts
 
-* generate_string_locations.sh **(linux only)**
+* string_finder.py
 
 **Description:**
 The disassembler will try to automatically identify strings in the code, but it does sometimes fail because it decoded a string as a JP or LD instruction, or treated code as a string. This helper script generally identifies strings more successfully and produces output that can be added as a template file while disassembling.
 
-**Usage:** `./generate_string_locations.sh <filename> <memory load location>`
+Having this as a template means that you can rename generated labels to something more meaningful, and remove anything that looks like false positives without having to do too much manual massaging of the final assembly file.
 
-**Example:** `./generate_string_locations.sh CPMFILE.COM 0x100 >cpmfile_template.txt`
+Use --help to get full help to your terminal.
 
+```
+usage: string_finder.py [-h] [-m N] [--no-highbit] [--inclusive-end] [-f] input_file output_file offset [delimiter]
+
+Find strings in a binary file and list them with addresses, relocated by a hex offset.
+
+positional arguments:
+  input_file         binary file to scan (required)
+  output_file        text file to write results to (required)
+  offset             hex start address of the data in memory, e.g. 0x100 (file position 0 maps to this address)
+  delimiter          optional delimiter that terminates strings: a single character (e.g. "$") or its code as a hex number (0x24 or 24h) or decimal number (36)
+
+options:
+  -h, --help         show this help message and exit
+  -m N, --min-len N  minimum string length (default: 4)
+  --no-highbit       do not look for strings ending in a high-bit letter
+  --inclusive-end    end address = address of last byte (default is one past the last byte)
+  -f, --force        overwrite the output file if it exists
+
+Strings can end in many ways, so I had to allow for all of the ways I've found (so far).
+
+  1. Zero byte      "String 1",0     the 00 is counted as part of the string.
+  2. High-bit byte  FORMA,'T'+128    the last letter has bit 7 set, eg RSX names.
+                    Only accepted when the run ends in a letter and the
+                    high-bit byte is also a letter (to avoid matching
+                    machine code). Disable with --no-highbit.
+  3. Delimiter      "A$B$C$"         optional 4th argument. A run is split
+                    after every delimiter character, giving "A$", "B$", "C$".
+  A string may also simply end at the first non-printable byte.
+
+Example output
+  ;db "User No.(0-15) :$"
+  0x300,0x311,s,S_300
+
+This is the standard template format for my z80 disassember.
+The format is:
+ string location in memory,end of string in memory,s (for string data), and the label.
+
+Examples
+  string_finder.py binaryfile.bin strings.txt 0x100 "$"
+  string_finder.py binaryfile.bin strings.txt 0x100
+  string_finder.py binaryfile.bin strings.txt 100h " " -m 6
+
+  For an Amstrad CPC ROM file, which loads at 0xc000 you can use:
+
+  string_finder.py CPM1.rom CPM1-strings-template.txt 0xc000 0x24
+  ```
 
   This script will use the templating function of the disassembler to mark string areas in advance. Once these are marked, the disassembler will ignore those memory locations, assuming that someone knows better than it does.
 
   This generator can create some false positives, so I recommend reviewing the generated template and commenting out (or removing) anything that doesn't look like a string.
 
-  The output is in this format:
+  The output of string_finder.py is as follows:
 
   ```
-  ;----
   ;db "Out of memory."
-  0x16a,0x178,s,S_16a
+  0x16a,0x178,s,S_16A
   ```
-  In this example, the `;----` is a seperator comment for readibility.
 
-  Next you have what it will potentially generate, in this case `;db "Out of memory."`
+  The first line is a comment with a human readable version of the string that was found, in this case `Out of memory.`
 
-  Next is the template line, using the format `start address, end address,s for string,label` so the disassembler marks everything between `0x16a` and `0x178` as a string and labels this area as `S_16a`
+  The second line is the template directions: `start address, end address,s for string,label` so the disassembler marks everything between `0x16a` and `0x178` as a string and labels this area as `S_16A`.
+
+  I recommend changing the generated label (S_16A) to a label is more readable, eg OUT_OF_MEMORY_ERR
+  Now the line reads:
+
+  ```
+  ;db "Out of memory."
+  0x16a,0x178,s,OUT_OF_MEMORY_ERR
+  ```
+  If this location is referenced in the code, you'll now see something like:
+  ```
+  LD HL,OUT_OF_MEMORY_ERR
+  ```
+  instead of
+  ```
+  LD HL,S_16A
+  ```
+
 
 # Example usage
 
@@ -349,7 +410,7 @@ end
 
 I then copied the HELLO.COM file back to my PC.
 
-First I ran the generate_string_locations script using `./generate_string_locations.sh HELLO.COM 0x100`
+First I ran the generate_string_locations script using `./string_finder.py HELLO.COM 0x100`
 
 The .COM file on the Amstrad 18 bytes long, but when copied off the .dsk image, it was 1024 bytes long. The generate strings also added a lot of extra details that aren't needed, so I only used the first line.
 
@@ -381,7 +442,7 @@ S_109:                         ;
 # Known Issues
 * The disassembler can generate references to labels that don't exist
 * Some labels are generated, but never called.
-* String detection fails oddly towards the end of a ROM and maybe elsewhere, so use the `generate_string_locations.sh` helper script to make a template if this happens.
+* String detection fails oddly towards the end of a ROM and maybe elsewhere, so use the `string_finder.py` helper script to make a template if this happens.
 * Some code that gets moved around using LDIR won't get properly decoded, because the disassembler doesn't know if its data or code. The recommended workaround is to tell the disassembler what to do using the template options, eg `0xc300,0xc309,c,RELOCATE_BUILTIN_MSG`. This that cause the disassembler treats the data between 0xc300 and 0xc309 as code and assigns the label `RELOCATE_BUILTIN_MSG`
 
 # ToDo
