@@ -63,6 +63,7 @@ printed_labels = defaultdict(list)
 extern_labels = defaultdict(list)
 labels = defaultdict(set)
 template_labels = defaultdict(set)
+comment_labels = defaultdict(set)
 terminator_list=[0,13,0x8d] # Null, CR and CR+0x80, Ascii + 0x80 is assumed
 commentlevel=2
 explainlevel=0
@@ -91,7 +92,7 @@ str_sizes = {}
 hexstyle = "0x"
 asm_type_id = 0
 code_min = 0
-myversion = "0.95"
+myversion = "0.95.1"
 
 
 #--- Debugging functions ---
@@ -394,6 +395,13 @@ def process_template(filename):
 
                             datatype=lines[2]
                             label=lines[3]
+
+                            # Handle a comment to be added to the .asm file
+                            comment=""
+                            if (len(lines)==5):
+                                comment=lines[4]
+                                comment_labels[begin]=comment
+
                             debug(f'Tagging {label}: {hex(begin)}')
                             if not (code_org <= begin < (len(bin_data)+code_org)):
                                 print("\nError: Out of bounds address in template:")
@@ -1376,6 +1384,11 @@ def main():
             decode_buffer[loop] = code[loop+program_counter][0]
         b = z80.decode(decode_buffer, 0)
 
+        # Handle comments
+        comment=""
+        if (program_counter in comment_labels):
+            comment=f'; {comment_labels[program_counter]}'
+
         # Next, handle labels
         if (program_counter in labels) or (program_counter in template_labels):
             if (program_counter in template_labels):
@@ -1399,6 +1412,8 @@ def main():
                     for tmp in labels[program_counter]:
                         tmp_str=tmp_str+f'{hexstyle}{tmp:X} '
                 do_write(tmp_str)
+                if (comment!=""):
+                    do_write(comment)
 
             else:
                 do_write(
@@ -1410,6 +1425,9 @@ def main():
                     for tmp in labels[program_counter]:
                         tmp_str=tmp_str+f"0x{tmp:X} "
                 do_write(tmp_str)
+                if (comment!=""):
+                    do_write(comment)
+
 
         #Next, process code and data
         if identified(program_counter) == "S":

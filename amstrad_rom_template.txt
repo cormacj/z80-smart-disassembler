@@ -1,6 +1,6 @@
 ; Comments start with ";"
 ; template lines are:
-;start address, end address, data type, label
+;start address, end address, data type, label, comment
 ;
 ; data types can be one of these:
 ; b = byte
@@ -30,7 +30,7 @@
 (0xc007),(0xc007),c,ROM_INIT
 
 ;Here everthing between the pointer to the command table, and the address of the JP ROM_INIT address is strings
-(0xc004),(0xc007),s,RSX_COMMANDS
+(0xc004),(0xc007),s,RSX_COMMANDS,This is where the RSX names are defined
 
 ;RODOS error messages
 0xfcc0,0xffff,s,ERROR_MESSAGES

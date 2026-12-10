@@ -25,3 +25,4 @@
 
 2026-12-10:
 * Retire `generate_string_locations.sh` and replace with `string_finder.py` for portability and better string finding
+* Bump to v0.95.1 - Added the ability to add a comment to the disassembled code using template files.

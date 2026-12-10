@@ -248,7 +248,7 @@ A template file is a standard text file. The format for the file is as follows:
 
 * Comments start with ";"
 * Template lines are formatted as:
-    `start address, end address, data type, label`
+    `start address, end address, data type, label,optional in-disassembly comment`
 
   data types can be one of these:<br>
     b = byte <br>
@@ -264,6 +264,25 @@ A template file is a standard text file. The format for the file is as follows:
   `0xc006,(0xc004),c,JUMP_TABLE`
 
   This is then treated in the disassember as mark locations `0xc006` to `0xc123` as code with the label for this area being `JUMP_TABLE`
+
+  Comments in the code can also be added to the template line.
+
+  **Please Note: This is CSV syntax, so comments with commas need to be quoted**
+
+  If you add text after the label then that text will be added after the label. For example:
+
+  Template file:
+  ```
+  0x17d0,0x17d0,c,INITIALISE,"Jump point from 0xc328 in CPM ROM 1, see notes"
+  ```
+
+  Resulting code:
+  ```
+  ;--------------------------------------
+  INITIALISE:                           ; XREF:
+  ; Jump point from 0xc328 in CPM ROM 1, see notes
+        LD C,0x31                         ;0x17d0:   0e 31  ".1"
+  ```
 
 
 # Helper Scripts
